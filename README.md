@@ -1,40 +1,35 @@
+ 
 # Autonomous Real-Time Trash Detection and Waste Collecting Robot Using Computer Vision
 
 ## 1. Project Overview
 
 ### 1.1 Introduction
 
-The **Autonomous Real-Time Trash Detection and Waste Collecting Robot Using Computer Vision** is an academic thesis project designed to automate the identification and collection of waste through computer vision and autonomous robotic navigation.
+The **Autonomous Real-Time Trash Detection and Waste Collecting Robot Using Computer Vision** is a robotics project designed to automate the identification and collection of waste through computer vision and autonomous robotic navigation.
 
-I led and independently developed this thesis project as its sole developer. I was responsible for the project's design, implementation, programming, hardware and software integration, and overall development. The project documentation describes the technical work and system components developed for the thesis.
+The project combines computer vision, embedded systems, robotics, sensors, and autonomous navigation technologies. It uses a camera-based detection system to identify waste objects and a LiDAR-based sensing system to perceive the robot's surroundings and support obstacle avoidance.
 
-The project combines computer vision, embedded systems, robotics, sensors, and wireless communication technologies. It uses a camera-based detection system to identify waste objects and a LiDAR-based sensing system to perceive the robot's surroundings and support obstacle avoidance.
+The system integrates a Raspberry Pi, ESP32-based boards, a YDLIDAR sensor, motor control hardware, and various sensors. Computer vision algorithms are used to recognize waste objects, while the robotics subsystem handles environmental sensing and movement.
 
-The system integrates a Raspberry Pi, ESP32-based microcontrollers, a YDLIDAR sensor, motor control hardware, geared DC motors, and various sensors. Computer vision algorithms are used to recognize waste objects, while the robotics subsystem handles environmental sensing and movement.
+### 1.2 Purpose of the Project
 
-### 1.2 Project Development and Individual Contribution
-
-This was a thesis project that I led and developed independently. I was the sole developer responsible for carrying out the project's technical development, including its system design, programming, implementation, and integration. The project is presented as my individual development work.
-
-### 1.3 Purpose of the Project
-
-The primary purpose of the project is to develop a robot capable of detecting waste in real time and performing waste collection tasks.
+The primary purpose of the project is to develop a robot capable of detecting waste in real time and performing autonomous waste collection tasks.
 
 The project explores how computer vision and robotics can be combined to reduce the need for continuous human operation during waste identification and collection.
 
-### 1.4 Project Objectives
+### 1.3 Project Objectives
 
 The main objectives are:
 
 - Develop a camera-based waste detection system using computer vision.
 - Apply YOLO object detection models to recognize waste objects.
-- Integrate embedded controllers and computing hardware.
+- Integrate embedded controllers and processing hardware.
 - Use LiDAR technology to detect surrounding obstacles.
 - Implement robotic sensing and movement using ROS 2.
 - Explore autonomous navigation and environmental mapping.
 - Integrate waste detection, obstacle avoidance, and collection functionality into one robotic platform.
 
-### 1.5 Project Scope
+### 1.4 Project Scope
 
 The project covers the development and integration of the following subsystems:
 
@@ -43,10 +38,9 @@ The project covers the development and integration of the following subsystems:
 3. Embedded hardware communication.
 4. LiDAR-based environmental sensing.
 5. Robotic movement and motor control.
-6. Ultrasonic proximity detection and distance measurement.
+6. Obstacle detection and avoidance.
 7. Mapping and localization using robotics software.
-8. Wireless communication between the robot and laptop.
-9. Waste collection functionality.
+8. Waste collection functionality.
 
 ---
 
@@ -56,9 +50,7 @@ The project covers the development and integration of the following subsystems:
 
 The robot is composed of several interconnected hardware and software subsystems. Each subsystem performs a specific responsibility within the overall robotic platform.
 
-The computer vision subsystem processes camera images to identify waste objects. The sensing subsystem gathers environmental information through LiDAR and ultrasonic sensors. The control subsystem manages the robot's movement and coordinates its operations.
-
-A Wi-Fi modem/router provides a shared wireless network for the robot's connected devices and the laptop. This allows the laptop to communicate with the robot through one network connection instead of connecting to multiple separate Wi-Fi networks.
+The computer vision subsystem processes camera images to identify waste objects. The sensing subsystem gathers environmental information through LiDAR and other sensors. The control subsystem manages the robot's movement and coordinates its operations.
 
 ### 2.2 Hardware Architecture
 
@@ -67,20 +59,18 @@ The main hardware components include:
 | Component | Purpose |
 |---|---|
 | Raspberry Pi 4 Model B, 4 GB | Embedded Linux computing platform and robotics processing |
-| Standard ESP32 development board, 32-pin | Microcontroller for embedded hardware operations |
+| ESP32-WROOM-32 (38-pin) | Wi-Fi-enabled embedded controller for motor, servo, ultrasonic sensor, and buzzer control |
 | ESP32-CAM with OV2640 | Image acquisition and camera streaming |
 | YDLIDAR X3 | Environmental scanning and distance measurement |
 | L298N motor driver | DC motor control |
-| 12V geared DC motors | Robot movement |
+| N20 DC motors | Robot movement |
 | PCA9685 servo driver | PWM control for servo hardware |
 | MG996R servo motor | Servo-actuated mechanical movement |
-| MPU-9250 | Motion and orientation sensing |
-| HC-SR04 ultrasonic sensor | Proximity detection and distance measurement |
-| Wi-Fi modem/router | Shared wireless network for robot devices and laptop |
-| 12V lithium-ion battery | Main power source for robot components |
-| Separate 5V battery/power source | Dedicated power supply for the Raspberry Pi |
+| MPU-9250 / GY-91 | Motion and orientation sensing |
+| HC-SR04 | Ultrasonic distance measurement |
+| GP2Y infrared sensor | Infrared-based proximity or distance sensing |
 
-**Microcontroller replacement:** The ESP32-S3 WROOM CAM board was initially used during development but burned out. It was replaced with a standard 32-pin ESP32 development board.
+The exact assignment of individual sensors and controllers to each subsystem should be represented by the final hardware wiring diagram and project source code.
 
 ### 2.3 Software Architecture
 
@@ -100,19 +90,15 @@ The main technologies associated with the project are:
 
 ### 2.4 Overall Data Flow
 
-The general computer vision data flow is:
+The general system operation can be represented as:
 
 Camera Input → Image Processing → Waste Detection → Detection Information → Robot Control
 
-The robotics and navigation data flow is:
+At the same time:
 
 LiDAR Scanning → Environmental Information → Mapping and Obstacle Awareness → Navigation and Movement
 
-The wireless communication flow is:
-
-Robot Devices → Wi-Fi Modem/Router → Laptop
-
-The Wi-Fi modem/router provides a common wireless network so the laptop can communicate with the robot's connected devices through one network connection.
+These subsystems work together to support the robot's intended autonomous waste collection operation.
 
 ---
 
@@ -126,15 +112,13 @@ It provides a Linux-based environment for running ROS 2, communicating with sens
 
 The Raspberry Pi was initially found to have insufficient processing capability for the project's computer vision workload. A laptop was therefore used as the main processing unit for the more demanding computer vision operations.
 
-The Raspberry Pi uses a separate 5V power source rather than being powered directly by the robot's main 12V battery.
+### 3.2 ESP32-WROOM-32 (38-pin)
 
-### 3.2 Standard ESP32 Development Board (32-Pin)
+The project uses an ESP32-WROOM-32 development board with a 38-pin layout as the microcontroller for the motor and actuator control subsystem.
 
-A standard 32-pin ESP32 development board was used as the replacement for the ESP32-S3 board.
+According to the ESP32 firmware, the board connects to a Wi-Fi network and runs a TCP command server on port `5050`. It receives commands from the Python controller to operate the DC motors, control servos through the PCA9685, switch the buzzer, and provide ultrasonic sensor readings.
 
-The ESP32-S3 WROOM CAM was initially part of the hardware development but burned out during the project. It was subsequently replaced with a standard ESP32 development board.
-
-The standard ESP32 provides GPIO interfaces and embedded processing capabilities for microcontroller-level hardware operations.
+The firmware also streams the gripper, trash, and bin ultrasonic measurements to the connected Python client. The board's exact GPIO assignments and wiring should be taken from the firmware and the final wiring diagram.
 
 ### 3.3 ESP32-CAM with OV2640
 
@@ -152,17 +136,15 @@ The sensor was connected through a USB serial interface. The project environment
 
 ### 3.5 L298N Motor Driver
 
-The L298N is a dual H-bridge motor driver used to control the geared DC motors.
+The L298N is a dual H-bridge motor driver used to control DC motors.
 
 It provides an interface between low-power control signals and the electrical power required by the motors.
 
-### 3.6 12V Geared DC Motors
+### 3.6 N20 DC Motors
 
-The robot uses 12V geared DC motors for movement.
+N20 DC motors provide the mechanical movement of the robot.
 
-These motors provide the mechanical movement of the robotic platform. Their geared construction provides rotational speed reduction and increased output torque compared with an ungeared motor.
-
-These are the motors used in the project, replacing the previously listed N20 motors.
+Their operation is controlled through the motor driver and the robot's control electronics.
 
 ### 3.7 PCA9685 Servo Driver
 
@@ -178,34 +160,14 @@ It is part of the robot's actuator hardware and is associated with the movement 
 
 ### 3.9 Motion and Distance Sensors
 
-The project includes the following sensors:
+The project also includes additional sensors:
 
 - **MPU-9250:** An inertial measurement unit capable of measuring acceleration, angular velocity, and magnetic field.
-- **HC-SR04:** An ultrasonic sensor used for proximity detection and distance measurement.
+- **GY-91:** A sensor module associated with motion and orientation measurements.
+- **HC-SR04:** An ultrasonic sensor used to measure distance.
+- **GP2Y:** An infrared sensor used for proximity or distance sensing.
 
-The HC-SR04 was used for proximity and distance sensing. An infrared GP2Y sensor was not used in the project and is therefore excluded from the hardware list.
-
-### 3.10 Power Supply System
-
-The robot uses two separate power sources to support its electrical requirements.
-
-**Main 12V lithium-ion battery**
-
-The 12V lithium-ion battery supplies the robot's main electrical system, including the microcontrollers and other connected components through their respective power requirements.
-
-**Separate 5V power source**
-
-The Raspberry Pi 4 uses a separate 5V power source instead of being powered directly from the main 12V battery.
-
-This arrangement separates the Raspberry Pi's power supply from the robot's main 12V power system.
-
-### 3.11 Wi-Fi Modem/Router
-
-A Wi-Fi modem/router is incorporated into the robot's communication architecture.
-
-It provides a common wireless network for the robot's connected devices. Instead of connecting the laptop to several separate Wi-Fi networks, the devices communicate through one shared network.
-
-This allows the laptop to receive or access information from the robot through a single wireless network connection.
+These sensors provide additional environmental or motion-related information to the robotic system.
 
 ---
 
@@ -342,7 +304,7 @@ It uses embedded controllers, motor drivers, sensors, and ROS 2 software to supp
 
 ### 6.2 Motor Control
 
-The robot uses 12V geared DC motors and an L298N motor driver for movement.
+The robot uses N20 DC motors and an L298N motor driver for movement.
 
 The motor driver receives control signals from the control electronics and manages the direction and operation of the connected motors.
 
@@ -360,19 +322,13 @@ The sensor's output is made available to the ROS 2 environment as laser scan inf
 
 The `/scan` topic is associated with this data.
 
-### 6.5 Ultrasonic Proximity Detection
-
-The HC-SR04 ultrasonic sensor is used for proximity detection and distance measurement.
-
-It provides distance information that can support the robot's awareness of nearby objects.
-
-### 6.6 Obstacle Avoidance
+### 6.5 Obstacle Avoidance
 
 LiDAR-based environmental sensing supports the robot's obstacle awareness.
 
 By analyzing distance measurements, the robotics software can obtain information about nearby objects and obstacles.
 
-The ultrasonic sensor provides an additional source of proximity information.
+Obstacle avoidance is an important part of autonomous mobile robot operation because it helps the robot navigate an environment while reducing the likelihood of collisions.
 
 The exact obstacle avoidance algorithm and its control parameters should be documented from the implemented source code rather than assumed.
 
@@ -400,19 +356,13 @@ The YDLIDAR X3 provides distance measurements around the robot.
 
 These measurements can be interpreted to identify nearby obstacles and provide environmental information to the robot's navigation system.
 
-### 7.4 Ultrasonic Distance Measurement
-
-The HC-SR04 uses ultrasonic signals to measure the distance to nearby objects.
-
-Its measurements provide additional proximity information for the robotic system.
-
-### 7.5 Simultaneous Localization and Mapping
+### 7.4 Simultaneous Localization and Mapping
 
 The project uses SLAM Toolbox for mapping-related functionality.
 
 SLAM combines sensor observations with localization estimates to build a representation of the surrounding environment.
 
-### 7.6 Coordinate Transformations
+### 7.5 Coordinate Transformations
 
 ROS 2 uses coordinate frames to represent the position and orientation of different robot components.
 
@@ -430,7 +380,7 @@ Correct coordinate relationships are important for interpreting sensor measureme
 
 ### 8.1 Integration Overview
 
-The project combines computer vision, embedded hardware, sensor systems, wireless networking, and robotic control into a unified robotic platform.
+The project combines computer vision, embedded hardware, sensor systems, and robotic control into a unified robotic platform.
 
 The computer vision subsystem identifies potential waste objects, while the robotics subsystem provides environmental awareness and movement capabilities.
 
@@ -438,35 +388,26 @@ The computer vision subsystem identifies potential waste objects, while the robo
 
 The hardware components provide the physical sensing and actuation capabilities of the robot.
 
-The software components interpret information from these devices and provide the logic needed for computer vision and robotic operations.
+The software components interpret the information from these devices and provide the logic needed for computer vision and robotic operations.
 
 The integration involves:
 
 - Camera hardware and computer vision software.
 - LiDAR hardware and ROS 2.
-- Ultrasonic sensors and embedded controllers.
-- Motor drivers and geared DC motors.
+- Sensors and embedded controllers.
+- Motor drivers and DC motors.
 - Servo controllers and mechanical actuators.
 - Mapping and visualization software.
-- Wireless communication through a shared Wi-Fi network.
 
 ### 8.3 Processing Architecture
 
 The project initially encountered processing limitations when using the Raspberry Pi for computer vision.
 
-A laptop was therefore used as the main processing unit for the more demanding computer vision operations.
+A laptop was therefore used as the primary processing unit for the more demanding vision workload.
 
 The Raspberry Pi 4 remained part of the robotics environment, where Ubuntu and ROS 2 were used for sensor and mapping-related development.
 
 This division of processing responsibilities reflects the project's use of different computing platforms according to their capabilities.
-
-### 8.4 Wireless Communication Architecture
-
-The Wi-Fi modem/router provides a shared network for the robot's connected devices.
-
-This allows the laptop to communicate with the robot through one wireless network connection rather than switching between multiple individual Wi-Fi networks.
-
-The arrangement supports communication between the computer vision processing environment and the robot's connected hardware.
 
 ---
 
@@ -514,7 +455,6 @@ A coordinate frame structure involving `map`, `odom`, `base_link`, and `laser_fr
 The project encountered several technical challenges:
 
 - The Raspberry Pi 4 initially lacked sufficient processing capability for the computer vision workload.
-- The ESP32-S3 development board burned out and had to be replaced with a standard 32-pin ESP32 board.
 - ROS 2 coordinate transformation and odometry integration required additional configuration.
 - The mapping environment produced a warning related to failure to compute the odometry pose.
 - RViz2 encountered graphics and OpenGL-related issues in the Raspberry Pi environment.
@@ -527,11 +467,11 @@ These challenges demonstrate the practical difficulties involved in integrating 
 
 ### 10.1 Conclusion
 
-The project demonstrates the integration of computer vision, embedded systems, LiDAR sensing, ultrasonic distance measurement, wireless communication, and robotics software in the development of an autonomous waste detection and collection platform.
+The project demonstrates the integration of computer vision, embedded systems, LiDAR sensing, and robotics software in the development of an autonomous waste detection and collection platform.
 
 By combining YOLO-based object detection with ROS 2 and LiDAR-based environmental sensing, the project explores the use of artificial intelligence and autonomous robotics for waste management applications.
 
-The development also demonstrates the importance of hardware and software integration, processing resource management, sensor communication, power distribution, and robotic coordinate systems.
+The development also demonstrates the importance of hardware and software integration, processing resource management, sensor communication, and robotic coordinate systems.
 
 ### 10.2 Future Improvements
 
@@ -543,30 +483,25 @@ Potential improvements include:
 - Improving localization and odometry accuracy.
 - Refining obstacle avoidance and autonomous navigation.
 - Improving coordination between the vision and movement subsystems.
-- Improving wireless communication reliability.
 - Conducting quantitative tests for detection accuracy, navigation performance, and collection efficiency.
 - Improving the mechanical waste collection mechanism.
 
 ---
 
-## Appendix A. Main Technology and Hardware Summary
+## Appendix A. Main Technology Summary
 
 | Category | Technology or component |
 |---|---|
 | Embedded computing | Raspberry Pi 4 Model B, 4 GB |
-| Microcontroller | Standard ESP32 development board, 32-pin |
-| Camera hardware | ESP32-CAM with OV2640 |
-| Initially used but replaced | ESP32-S3 WROOM CAM (burned out) |
+| Microcontrollers | ESP32-WROOM-32 (38-pin), ESP32-CAM |
+| Camera | OV2640 |
 | LiDAR | YDLIDAR X3 |
 | Motor driver | L298N |
-| DC motors | 12V geared DC motors |
+| DC motors | N20 |
 | Servo controller | PCA9685 |
 | Servo motor | MG996R |
-| Motion sensor | MPU-9250 |
-| Distance sensor | HC-SR04 ultrasonic sensor |
-| Wireless networking | Wi-Fi modem/router |
-| Main battery | 12V lithium-ion battery |
-| Raspberry Pi power | Separate 5V battery/power source |
+| Motion sensors | MPU-9250, GY-91 |
+| Distance sensors | HC-SR04, GP2Y |
 | Operating system | Ubuntu 22.04.5 LTS |
 | Robotics middleware | ROS 2 Humble |
 | Programming language | Python |
@@ -585,13 +520,12 @@ The following details should be verified against the original source code, confi
 2. Dataset source, number of images, object classes, and training configuration.
 3. Exact model weights and model evaluation results.
 4. Python and library versions used in the final working environment.
-5. Exact ESP32 firmware responsibilities.
+5. ESP32-WROOM-32 (38-pin) and ESP32-CAM firmware responsibilities.
 6. Exact GPIO assignments and wiring configuration.
 7. ROS 2 package and node names developed for the project.
 8. Exact obstacle avoidance algorithm and navigation parameters.
 9. Exact motor control and servo control implementation.
 10. Waste collection mechanism operation and control logic.
-11. Exact battery capacities and specifications of the separate 5V power source.
-12. Measured detection accuracy, processing speed, navigation performance, and collection success rate.
+11. Measured detection accuracy, processing speed, navigation performance, and collection success rate.
 
 These details are intentionally not fabricated. They should be filled in using the original implementation so the documentation accurately represents the project.
