@@ -1,5 +1,5 @@
  
-# Autonomous Real-Time Trash Detection and Waste Collecting Robot Using Computer Vision
+# Autonomous Waste Detection & Collection with LiDAR-Based Navigation
 
 ## 1. Project Overview
 
